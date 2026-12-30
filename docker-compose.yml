@@ -1,0 +1,15 @@
+services:
+  serverpulse-api:
+    build: .
+    container_name: serverpulse-api
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - CONTROL_API_CONFIG=/config/config.json
+    volumes:
+      - ./config.json:/config/config.json:rw
+      # Optional: uncomment for Docker monitoring (read-only socket avoids container exec abuse,
+      # though start/stop/restart actions require write access to the Docker daemon).
+      # - /var/run/docker.sock:/var/run/docker.sock:ro
+      # Optional: mount host /proc read-only for accurate host metrics
+      # - /proc:/host/proc:ro

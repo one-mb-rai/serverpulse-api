@@ -1,0 +1,55 @@
+{
+  "bind": "0.0.0.0",
+  "port": 8787,
+  "server_name": "my-linux-server",
+  "token": "REPLACE_WITH_RANDOM_48_CHAR_HEX_TOKEN",
+  "drives": [
+    {
+      "label": "Data HDD",
+      "device": "/dev/disk/by-id/ata-REPLACE_ME",
+      "model": ""
+    }
+  ],
+  "filesystems": ["/"],
+  "history_max_samples": 60,
+  "history_interval_sec": 10,
+  "backup": {
+    "enabled": false,
+    "service": "my-backup.service",
+    "timer": "my-backup.timer",
+    "log_path": "/var/log/my-backup.log"
+  },
+  "remote_nas": {
+    "enabled": false,
+    "name": "Remote NAS",
+    "hosts": ["100.x.x.x", "192.168.1.x"],
+    "user": "root",
+    "ssh_key": "/root/.ssh/id_ed25519",
+    "disk": "/dev/sda",
+    "mount": "/mnt/data"
+  },
+  "docker": {
+    "enabled": false,
+    "socket": "/var/run/docker.sock",
+    "allowlist": []
+  },
+  "services": [
+    {
+      "name": "Dashboard",
+      "url": "http://192.168.1.x:8080",
+      "category": "Admin"
+    }
+  ],
+  "log_units": ["nas-control-api", "hd-idle"],
+  "apps": {
+    "enabled": true,
+    "show_system": false,
+    "show_packages": true,
+    "allow_start_stop": true,
+    "allow_uninstall": false,
+    "package_allowlist": [],
+    "denylist": []
+  },
+  "allow_power_actions": false,
+  "allow_app_uninstall": false
+}

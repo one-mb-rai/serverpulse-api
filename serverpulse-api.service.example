@@ -1,0 +1,16 @@
+[Unit]
+Description=ServerPulse Lightweight Monitoring & Control API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=CONTROL_API_CONFIG=/etc/serverpulse-api/config.json
+ExecStart=/usr/bin/python3 /opt/serverpulse-api/server.py
+Restart=on-failure
+RestartSec=5
+Nice=10
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target
